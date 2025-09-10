@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:15
+    container_name: postgres_db
+    restart: always
+    environment:
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: mydatabase
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./db/seed.sql:/docker-entrypoint-initdb.d/seed.sql
+  fastapi:
+    build: ./api
+    container_name: fastapi_app
+    restart: always
+    depends_on:
+      - db
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/api
+    environment:
+      - PYTHONPATH=/api
+  web:
+    build: ./web
+    container_name: react_web
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./web:/app
+      - react_node_modules:/app/node_modules
+    depends_on:
+      - fastapi
+
+
+
+volumes:
+  pgdata:
+  react_node_modules:
