@@ -1,6 +1,6 @@
 from fastapi import FastAPI, WebSocket, Depends
 import asyncpg
-from api.crud import get_users
+from api.crud import get_users, get_posts
 from api.database import SessionLocal
 from sqlalchemy.orm import Session
 from fastapi.middleware.cors import CORSMiddleware
@@ -45,3 +45,7 @@ async def websocket_endpoint(websocket: WebSocket):
 @app.get("/users")
 def read_users(db: Session = Depends(get_db)):
     return get_users(db)
+
+@app.get("/posts")
+def read_posts(db: Session = Depends(get_db)):
+    return get_posts(db)
