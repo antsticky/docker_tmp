@@ -3,7 +3,7 @@
 ## Key Features
 Automatic Web refresh for db change
 
-![](./doc/auto_refresh_demo.mov)
+![](./doc/auto_refresh_demo.gif)
 
 ## Docker Rebuild
 
